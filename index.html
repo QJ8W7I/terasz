@@ -204,7 +204,7 @@ aside{border-left:0}
  <section><h2>Hová kerüljön a hősugárzó?</h2><p>Egy óra folyamatos fűtés után, visszavétel nélkül. A tetőnél zárójelben a szétterített és a koncentrált hőcsóvával számolt szélső érték áll.</p><div class="scroll"><table id="placeTable"></table></div></section>
  <section><h2>Téli napok összehasonlítva</h2><p>Magára hagyott teraszról indulva, három órán át, a többi beállítás a mostani.</p><div class="scroll"><table id="dayTable"></table></div></section>
  <section><h2>Mit változtat az ajtók nyitása?</h2><p>Egy óra folyamatos fűtés után, a hősugárzó mostani helyével.</p><div class="scroll"><table id="doorTable"></table></div></section>
- <section class="three"><div><h2>Méretek</h2><p class="s">15 fotóból, a 40 cm-es csempe léptékével, 2–3% várható pontossággal. A tető két magassága helyszíni mérés.</p><dl id="dims"></dl></div>
+ <section class="three"><div><h2>Méretek</h2><p class="s">15 fotóból, a 40 cm-es csempe léptékével, 2–3% várható pontossággal. A tető és a szarufák magassága helyszíni mérés.</p><dl id="dims"></dl></div>
   <div><h2>Hogyan számol?</h2><ul><li>150 légcella, felszálló meleg légáram, nyomáskülönbség és szél hajtotta szellőzés.</li><li>Üveg, polikarbonát, falak, csempe, beton, gerendák és bútor külön hőtárolással.</li><li>A készülék egy 11 kW-os, 180 cm magas Daewoo DARH-ST. A gázfogyasztás 12,8 kWh/kg fűtőértékből teljes lángon 0,86 kg óránként.</li><li>A „levegő a tető alatt” a felső fél méter átlaga. Közvetlenül a készülék fölött ennél jóval forróbb.</li><li>A tető és a gerendák helyi hőfoka a felszálló hőcsóvából, a tűzvédelemben használt Alpert-képlettel készül.</li></ul></div>
   <div><h2>Mit nem tud?</h2><ul><li>Becslés, nem mérés. A felfűtési idő a fele vagy a másfélszerese is lehet, főleg a tetőrés valódi mérete és a levegő keveredése miatt.</li><li>A szén-monoxid értéke jól beállított égőt feltételez. Hibás égő ennek sokszorosát adhatja, ezért a szimuláció nem igazolja, hogy a használat biztonságos.</li><li>A tető helyi hőfoka a készülék terelőlemezétől függően 30 °C-kal is eltérhet.</li><li>A téli napok jellemző, feltételezett értékek. A terasz tájolását nem ismerem, ezért a napsütés hatása durva becslés.</li><li>A sugárzott hő aránya, a 10 mm-es polikarbonát és a falak szigetelése feltételezés.</li></ul></div></section>
 </div>
@@ -1330,7 +1330,7 @@ const GEO = {
   L: 5.34, // belső szélesség és hossz az üvegig
   roofA: 2.5,
   roofD: 2.25, // polikarbonát alsó síkja a hosszú falnál / az oszlopoknál (a tulajdonos mérése)
-  beamH: 0.155,
+  beamH: 0.10,
   beamT: 0.07,
   beams: [0.04, 0.81, 1.57, 2.35, 3.12, 3.92, 4.66, 5.43 - 0.13],
   glassTop: 2.02,
@@ -1601,7 +1601,7 @@ class Sim {
       }
     }
     // gerendák és bútor mint hőtároló tömeg
-    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) add(ID(i, j, NZ - 1), 18 / (NX * NY), 'beam', null, null);
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) add(ID(i, j, NZ - 1), 13 / (NX * NY), 'beam', null, null);
     for (let i = 1; i < 4; i++)
       for (let j = 1; j < 4; j++) {
         add(ID(i, j, 0), 5 / 9, 'furn', null, null);
@@ -3119,7 +3119,6 @@ function charts() {
   chart($('chartTemp'), LINES, cfg.Tset, `cél ${hu(cfg.Tset)} °C`, '°C');
   chart($('chartCo2'), CO2, 5000, '5000 ppm határ', 'ppm');
 }
-new ResizeObserver(() => { if (advanced) charts(); }).observe($('chartTemp'));
 
 /* ---------- tető és lángprogram ---------- */
 function showRoof(r) {
@@ -3188,7 +3187,7 @@ $('placeTable').addEventListener('click', e => { const i = e.target.dataset.plac
 
 $('dims').innerHTML = list([
   ['Belső szélesség (háztól az üvegig)', '4,79 m'], ['Belső hossz (teraszajtó falától az üvegig)', '5,34 m'], ['Alapterület', '25,6 m²'],
-  ['Tető alja a hosszú falnál / az oszlopoknál', '2,50 / 2,25 m'], ['Szarufák', '8 db, 7 × 15 cm, 77 cm-enként'], ['Üvegfal nyílásmagassága', '2,02 m'],
+  ['Tető alja a hosszú falnál / az oszlopoknál', '2,50 / 2,25 m'], ['Szarufák', '8 db, 7 × 10 cm, 77 cm-enként'], ['Szarufák alja a hosszú falnál / az oszlopoknál', '2,40 / 2,15 m'], ['Üvegfal nyílásmagassága', '2,02 m'],
   ['Kert felőli üvegfal', '4,57 m, 5 tábla'], ['Oldalsó üvegfal, hátsó', '2,12 m, 3 tábla'], ['Oldalsó üvegfal, ház felőli', '2,55 m, 3 tábla'],
   ['Teraszajtó', '1,93 × 2,08 m'], ['Asztal', 'kb. 96 × 203 cm']
 ]);
@@ -3529,6 +3528,7 @@ $('advanced').onclick = () => {
 view.applyFlags();
 if (DAYS[cfg.day]) newDay(); else { restart(); changed(); }
 setAdvanced(advanced);
+new ResizeObserver(() => { if (advanced) charts(); }).observe($('chartTemp'));
 requestAnimationFrame(frame);
 if (!store.get('terasz-2-bemutato')) startTutorial();
 
